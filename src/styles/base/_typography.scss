@@ -1,0 +1,10 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+/**
+ * Basic typography style for copy text
+ */
+body {
+  color: $black-color;
+  font: normal 125% / 1.4 $font-family-base;
+}

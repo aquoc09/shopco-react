@@ -1,0 +1,62 @@
+@use "@/styles/abstracts/variables" as *;
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: $base-spacing * 2;
+  margin-top: $base-spacing * 3;
+  flex-wrap: wrap;
+
+  @media (max-width: $breakpoint-tablet) {
+    justify-content: center;
+    gap: 28px;
+    row-gap: 12px;
+    margin-top: 20px;
+  }
+
+  &__entry {
+    display: contents; // Lets item and divider sit at the same flex level as stats-bar
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+
+    @media (max-width: $breakpoint-tablet) {
+      // Last item takes full width so it drops to its own row
+      &:last-of-type {
+        flex: 0 0 100%;
+        align-items: center;
+      }
+    }
+  }
+
+  &__value {
+    font-family: $font-family-base;
+    font-size: 40px;
+    font-weight: 700;
+    color: $black-color;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 24px;
+    }
+  }
+
+  &__label {
+    font-family: $font-family-base;
+    font-size: $font-size-mobile;
+    color: $text-muted;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 12px;
+    }
+  }
+
+  &__divider {
+    @media (max-width: $breakpoint-tablet) {
+      &--end {
+        display: none;
+      }
+    }
+  }
+}

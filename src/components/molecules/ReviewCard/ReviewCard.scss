@@ -1,0 +1,97 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+// Local icon reference (moved from global _variables.scss)
+$-icn-3-dot: url("/images/icn-3-dot.svg") no-repeat center/cover;
+
+.review-card {
+  border: 1px solid rgb($black-color, 0.1);
+  border-radius: $radius-lg;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  max-width: auto;
+  height: auto;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: 24px;
+  }
+
+  &__header {
+    @include flex-between;
+    align-items: center;
+
+    // Stars are larger on desktop, scaled down to ProductCard defaults on mobile
+    .rating {
+      --star-size: 23px;
+      --star-gap: 6.5px;
+
+      @media (max-width: $breakpoint-tablet) {
+        --star-size: 18.5px;
+        --star-gap: 5.5px;
+      }
+    }
+  }
+
+  &__menu {
+    background: $-icn-3-dot;
+    border: none;
+    cursor: pointer;
+    width: 24px;
+    height: 7px;
+    padding: 0;
+
+    @media (max-width: $breakpoint-tablet) {
+      display: none;
+    }
+  }
+
+  &__name {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: $black-color;
+    width: 100%;
+
+    span:not(.verified-icon) {
+      white-space: normal;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+      margin-top: 12px;
+    }
+  }
+
+  &__comment {
+    margin-top: 12px;
+    line-height: 22px;
+    font-size: $font-size-base;
+    color: $text-muted;
+    width: 100%;
+
+    @media (max-width: $breakpoint-tablet) {
+      margin-top: 8px;
+      font-size: $font-size-mobile;
+      display: block !important;
+      -webkit-line-clamp: unset !important;
+      overflow: visible !important;
+      white-space: normal !important;
+    }
+  }
+
+  &__date {
+    margin-top: 24px;
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: $text-muted;
+    @media (max-width: $breakpoint-tablet) {
+      margin-top: 16px;
+      font-size: $font-size-mobile;
+    }
+  }
+}

@@ -1,0 +1,132 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.cart-item {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  min-width: 0;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__image-wrap {
+    width: 124px;
+    height: 124px;
+    flex-shrink: 0;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media (max-width: $breakpoint-tablet) {
+      width: 90px;
+      height: 90px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Right-side wrapper — contains all product info
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  // Block 1: name + variants (left) | delete button (right)
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  // Block 1.1: name + variants (flex-column)
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 16px;
+    }
+  }
+
+  &__variant {
+    font-size: 14px;
+    color: $black-color;
+    margin: 0 0 2px 0;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 12px;
+    }
+
+    &-value {
+      color: $text-muted;
+      text-transform: capitalize;
+    }
+  }
+
+  // Block 1.2: delete button
+  &__delete {
+    flex-shrink: 0;
+    padding-top: 3px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  // Block 2: price (left) | quantity (right)
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__price {
+    font-size: 24px;
+    font-weight: 700;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 20px;
+    }
+  }
+
+  &__quantity {
+    padding: 12px 20px;
+
+    @media (max-width: $breakpoint-tablet) {
+      padding: 8px 14px;
+    }
+  }
+}

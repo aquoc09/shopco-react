@@ -1,0 +1,114 @@
+@use "@/styles/abstracts/variables" as *;
+
+// Media column
+.main-banner__media {
+  position: relative;
+  min-height: 663px;
+  min-width: 0;
+  pointer-events: none;
+
+  @media (max-width: 1100px) {
+    min-height: 663px;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    min-height: 448px;
+  }
+}
+
+// Sparkle decorations
+.main-banner__sparkle {
+  position: absolute;
+  z-index: 2;
+  line-height: 0;
+}
+
+.main-banner__sparkle--left {
+  height: 56px;
+  width: 56px;
+  right: 535px;
+  bottom: 310px;
+
+  @media (max-width: 1100px) {
+    left: calc(50% - 280px);
+    right: auto;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    width: 44px;
+    height: 44px;
+    left: 10px;
+    right: auto;
+    bottom: 265px;
+  }
+}
+
+.main-banner__sparkle--right {
+  height: 104px;
+  width: 104px;
+  right: -18px;
+  top: 85px;
+
+  @media (max-width: 1100px) {
+    right: calc(50% - 280px);
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    width: 76px;
+    height: 76px;
+    right: calc(50% - 170px);
+    top: 44px;
+  }
+}
+
+// Image crop container (absolute positioned, clips overflow)
+.main-banner__image-crop {
+  position: absolute;
+  right: -48px;
+  bottom: 0;
+  width: 600px;
+  height: 663px;
+  margin: 0;
+  overflow: visible;
+
+  @media (max-width: $breakpoint-desktop) {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 663px;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    left: 50%;
+    right: auto;
+    bottom: 90px;
+    width: 420px;
+    height: 448px;
+    transform: translateX(-50%);
+  }
+}
+
+// Hero image (absolute, bleeds out of crop container intentionally)
+.main-banner__image {
+  position: absolute;
+  right: 0;
+  bottom: -285px;
+  width: auto;
+  height: 150%;
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+
+  @media (max-width: $breakpoint-desktop) {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}

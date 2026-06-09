@@ -1,0 +1,36 @@
+@use "@/styles/abstracts/variables" as *;
+
+.size-selector {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @media (max-width: $breakpoint-tablet) {
+    gap: 8px;
+  }
+
+  &__input {
+    display: none;
+  }
+
+  &__label {
+    // Label is an empty wrapper — all visual is handled by the Button atom
+    cursor: pointer;
+  }
+
+  // Inner Button: override padding to match the design size pill
+  &__button {
+    pointer-events: none; // Let the label handle click → toggle radio
+    padding: 12px 24px;
+
+    @media (max-width: $breakpoint-tablet) {
+      padding: 10px 20px;
+    }
+
+    // When radio is checked → override Button to solid-dark styling
+    &.is-active{
+      background-color: $black-color !important;
+      color: #fff !important;
+    }
+  }
+}

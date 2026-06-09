@@ -1,0 +1,65 @@
+@use "@/styles/abstracts/variables" as *;
+
+.button {
+  // Shared styles for all Button variants (padding, border-radius, font, etc.)
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 54px;
+  border-radius: $radius-pill;
+  font-size: $font-size-base;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  gap: 21px;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+
+  // --- COMBO 1: SOLID + DARK (Black background, white text) ---
+  &--solid-dark {
+    background-color: $black-color;
+    color: $white-color;
+    &:hover:not(:disabled) {
+      opacity: 0.8;
+    }
+  }
+
+  // --- COMBO 2: OUTLINE + DARK (White with grey border — View All / Load More) ---
+  &--outline-dark {
+    background-color: $white-color;
+    color: $black-color;
+    border-color: rgb($black-color, 0.1);
+    &:hover:not(:disabled) {
+      opacity: 0.7;
+    }
+  }
+
+  // --- COMBO 3: SOLID + DANGER (Red warning / delete button) ---
+  &--solid-danger {
+    background-color: $color-danger-surface;
+    color: $color-danger;
+    &:hover:not(:disabled) {
+      opacity: 0.8;
+    }
+  }
+
+  // --- COMBO 4: SOLID + GREY (Grey button — Size Selector default) ---
+  &--solid-grey {
+    background-color: #f0f0f0;
+    color: $text-muted;
+    &:hover:not(:disabled) {
+      opacity: 0.8;
+    }
+  }
+
+  // --- Sizes ---
+  &--full-width {
+    display: flex;
+    width: 100%;
+    flex: 1;
+  }
+}

@@ -1,0 +1,44 @@
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+
+// Font size
+$font-size-base: 16px;
+$font-size-mobile: 14px;
+
+// Responsive
+$breakpoint-desktop: 1100px;
+$breakpoint-tablet: 991px;
+$breakpoint-mobile: 390px;
+
+// Width
+$max-width: 1240px;
+
+// Font
+$font-family-base: "Satoshi", sans-serif;
+$font-family-title: "IntegralCF", "Inter", "Arial", sans-serif;
+
+// Color — text
+$black-color: #000;
+$white-color: #fff;
+$text-muted: rgba(#000, 0.6);
+
+// Color — UI
+$color-neutral: #f0f0f0;
+$color-neutral-hover: #999;
+
+// Color — semantic
+$color-danger: #FF3333;
+$color-danger-surface: #ffebeb;
+$color-success: green;
+
+// Radius
+$radius-pill: 62px;
+$radius-lg: 20px;
+
+// Space
+$base-spacing: 16px;
+
+// Layout
+$padding-left-right-full-layout: 100px;
+$padding-left-right-mobile: 16px;

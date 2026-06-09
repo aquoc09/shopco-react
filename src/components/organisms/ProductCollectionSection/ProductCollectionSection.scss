@@ -1,0 +1,141 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.product-collection {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 64px;
+  margin-bottom: 64px;
+
+  // Override Heading atom defaults — allow title to wrap naturally
+  &__title {
+    text-align: center;
+    font-family: $font-family-title;
+    font-size: 48px;
+    font-weight: 700;
+    color: $black-color;
+    margin-top: 0;
+    margin-bottom: 55px;
+
+    // Override Heading atom ellipsis
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 32px;
+      margin: 40px 0;
+      padding: 0 30px;
+    }
+  }
+
+  &__list {
+    @include flex-group(16px, flex-start, stretch);
+    flex-wrap: wrap;
+    width: 100%;
+    transition: transform 0.5s ease;
+    margin-bottom: 36px;
+
+    @media (max-width: $breakpoint-tablet) {
+      gap: 16px;
+      margin-left: 0;
+    }
+
+    .product-card {
+      flex: 0 0 calc(25% - 15px);
+      width: 100%;
+
+      @media (max-width: $breakpoint-tablet) {
+        flex: 0 0 calc(60% - 8px);
+        scroll-snap-align: start;
+      }
+    }
+  }
+
+  &__slider {
+    overflow: hidden;
+    width: 100%;
+
+    .product-collection__list {
+      flex-wrap: nowrap;
+
+      @media (max-width: $breakpoint-tablet) {
+        &::after {
+          content: "";
+          flex: 0 0 1px;
+        }
+      }
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-right: -$padding-left-right-mobile;
+      width: calc(100% + #{$padding-left-right-mobile});
+      box-sizing: border-box;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__btn {
+    padding: 15px 85px;
+    @media (max-width: $breakpoint-tablet) {
+      width: 100%;
+    }
+  }
+
+  // When there is no CTA button, remove the bottom margin from the list
+  &--no-btn {
+    .product-collection__list {
+      margin-bottom: 0;
+    }
+  }
+
+  &__prev,
+  &__next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 10px;
+    color: $black-color;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    z-index: 10;
+    border-radius: $radius-lg;
+    background: none;
+    border: none;
+
+    @media (max-width: $breakpoint-tablet) {
+      display: none;
+    }
+
+    &:hover {
+      color: $color-neutral-hover;
+      cursor: pointer;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  &__prev {
+    left: -40px;
+  }
+
+  &__next {
+    right: -40px;
+  }
+}

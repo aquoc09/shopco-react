@@ -1,0 +1,58 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+// Local icon references (moved from global _variables.scss)
+$-icn-star: url("/images/icn-star.svg") no-repeat center/cover;
+$-icn-half-star: url("/images/icn-half-star.svg") no-repeat center/cover;
+
+// Rating row
+.rating-row {
+  @include flex-center;
+  justify-content: flex-start;
+  gap: $base-spacing * 0.5;
+}
+
+// Default rating wrapper
+.rating-container {
+  display: flex;
+  align-items: center;
+  gap: $base-spacing * 0.5;
+}
+
+// Render rating
+.rating {
+  @include flex-center;
+  gap: var(--star-gap, 5.5px);
+
+  &__star {
+    display: block;
+    width: var(--star-size, 18.5px);
+    height: var(--star-size, 18.5px);
+
+    &--full {
+      background: $-icn-star;
+    }
+
+    &--half {
+      background: $-icn-half-star;
+      width: calc(var(--star-size, 18px) * 0.55);
+    }
+
+    &--empty {
+      background: none;
+      opacity: 0.2;
+    }
+  }
+}
+
+// Rating text
+.rating__text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: $black-color;
+
+  span {
+    color: $text-muted;
+  }
+}

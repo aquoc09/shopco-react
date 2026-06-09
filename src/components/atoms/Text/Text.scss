@@ -1,0 +1,51 @@
+@use "@/styles/abstracts/variables" as *;
+
+// Hover-triggered wrapper that shows the global Tooltip for Text
+.text-wrapper {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: flex-start;
+
+  &:hover {
+    .tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  // Mobile: hide tooltip
+  &--mobile-no-tooltip {
+    @media (max-width: $breakpoint-tablet) {
+      .tooltip {
+        display: none;
+      }
+    }
+  }
+}
+
+// Core Text formatting block
+.text {
+  margin: 0;
+
+  // Multi-line clamp using a CSS Variable
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--line-clamp);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Mobile: override the clamp line count
+  &--mobile-clamp {
+    @media (max-width: $breakpoint-tablet) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: var(--mobile-line-clamp, 2);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

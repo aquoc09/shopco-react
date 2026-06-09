@@ -1,0 +1,65 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+// wrapper for tooltip
+.heading-wrapper {
+  position: relative;
+  width: 100%;
+
+  // active tooltip
+  &--has-tooltip {
+    &:hover {
+      .tooltip {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  // Mobile: override lineClamp when mobileLineClamp is set
+  &--mobile-clamp {
+    @media (max-width: $breakpoint-tablet) {
+      .heading-text--ellipsis,
+      .heading-text--clamp {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--mobile-line-clamp, 2);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  // Mobile: hide tooltip
+  &--mobile-no-tooltip {
+    @media (max-width: $breakpoint-tablet) {
+      .tooltip {
+        display: none;
+      }
+    }
+  }
+}
+
+// core of heading
+.heading-text {
+  margin: 0;
+  width: 100%;
+
+  // Status 1: oneline
+  &--ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Status 2: clamp multiline
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--line-clamp, 2); 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+  }
+}
